@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Halal en France — Ce qu'on ne vous dit pas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --ink: #1A1510;
+    --ink-light: #3D3228;
+    --muted: #8C7B6B;
+    --accent: #C8392B;
+    --accent-dark: #8B1E14;
+    --gold: #B8860B;
+    --border: rgba(26,21,16,0.12);
+    --card-bg: #FFFFFF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  /* Header */
+  .site-header {
+    position: relative;
+    padding: 80px 40px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 48px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    font-weight: 400;
+    border-left: 2px solid var(--border);
+    padding-left: 20px;
+    margin-bottom: 40px;
+  }
+
+  .instruction {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border-radius: 2px;
+  }
+
+  .instruction svg {
+    flex-shrink: 0;
+  }
+
+  /* Divider */
+  .divider {
+    max-width: 900px;
+    margin: 0 auto 60px;
+    padding: 0 40px;
+    z-index: 1;
+    position: relative;
+  }
+
+  .divider hr {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Cards container */
+  .cards {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Individual card */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(26,21,16,0.04);
+    transition: box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 32px rgba(26,21,16,0.10);
+  }
+
+  /* Card header — clickable trigger */
+  .card-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding: 0;
+    width: 100%;
+    background: none;
+    border: none;
+    text-align: left;
+  }
+
+  .card-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--cream);
+    background: var(--ink);
+    width: 100px;
+    min-width: 100px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    flex-shrink: 0;
+    position: relative;
+    transition: background 0.3s ease;
+  }
+
+  .card.is-open .card-rank {
+    background: var(--accent);
+  }
+
+  .card-rank-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-header-text {
+    flex: 1;
+    padding: 24px 28px 24px 28px;
+  }
+
+  .card-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .card-arrow {
+    width: 56px;
+    min-width: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-right: 24px;
+  }
+
+  .card-arrow svg {
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--muted);
+  }
+
+  .card.is-open .card-arrow svg {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  /* Card body — collapsible */
+  .card-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card.is-open .card-body {
+    grid-template-rows: 1fr;
+  }
+
+  .card-body-inner {
+    overflow: hidden;
+  }
+
+  .card-content {
+    padding: 0 28px 0 128px;
+    border-top: 1px solid var(--border);
+    background: var(--warm-white);
+  }
+
+  .card.is-open .card-content {
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+
+  /* Content blocks */
+  .fact-block {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 3px 3px 0;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--ink-light);
+  }
+
+  .fact-block strong {
+    color: var(--accent-dark);
+    font-weight: 500;
+  }
+
+  .fact-source {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-transform: uppercase;
+    display: block;
+    margin-top: 8px;
+  }
+
+  .card-conclusion {
+    font-size: 0.95rem;
+    color: var(--ink-light);
+    line-height: 1.75;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 4px;
+  }
+
+  .card-conclusion strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* Progress bar at top */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--accent);
+    width: 0%;
+    transition: width 0.4s ease;
+    z-index: 100;
+  }
+
+  /* Counter */
+  .counter {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 10px 16px;
+    border-radius: 2px;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .counter.visible { opacity: 1; }
+
+  /* Expand all button */
+  .expand-all-wrap {
+    max-width: 900px;
+    margin: 0 auto 32px;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    gap: 12px;
+  }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border-radius: 2px;
+    border: 1px solid var(--border);
+    background: var(--card-bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  .btn.danger:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .site-header { padding: 48px 20px 40px; }
+    .cards { padding: 0 16px 80px; }
+    .divider { padding: 0 16px; }
+    .expand-all-wrap { padding: 0 16px; }
+    .card-rank { width: 70px; min-width: 70px; font-size: 2rem; padding: 20px 12px; }
+    .card-content { padding-left: 88px; }
+    .card-header-text { padding: 18px 12px 18px 18px; }
+    .counter { bottom: 16px; right: 16px; }
+  }
+
+  /* Fade-in animation for cards on load */
+  .card {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+  .card:nth-child(1) { animation-delay: 0.1s; }
+  .card:nth-child(2) { animation-delay: 0.2s; }
+  .card:nth-child(3) { animation-delay: 0.3s; }
+  .card:nth-child(4) { animation-delay: 0.4s; }
+  .card:nth-child(5) { animation-delay: 0.5s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="site-header">
+  <div class="eyebrow">Enquête · France</div>
+  <h1>Le Halal en France —<br><em>Ce qu'on ne vous dit pas</em></h1>
+  <p class="subtitle">Cinq faits documentés, sourcés, sur le marché halal français : financement, certification, abattage, opacité d'État.</p>
+  <div class="instruction">
+    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+    Cliquez sur chaque rang pour révéler
+  </div>
+</header>
+
+<div class="divider"><hr></div>
+
+<div class="expand-all-wrap">
+  <button class="btn" onclick="toggleAll(true)">Tout dévoiler</button>
+  <button class="btn danger" onclick="toggleAll(false)">Tout refermer</button>
+</div>
+
+<main class="cards" id="cards">
+
+  <!-- CARD 1 -->
+  <article class="card" id="card-1">
+    <button class="card-trigger" onclick="toggle('card-1')" aria-expanded="false">
+      <div class="card-rank"><span class="card-rank-inner">1</span></div>
+      <div class="card-header-text">
+        <div class="card-category">Tromperie du consommateur</div>
+        <div class="card-title">Vous mangez peut-être halal sans le savoir — et l'État a bloqué l'étiquetage</div>
+      </div>
+      <div class="card-arrow">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-content">
+          <div class="fact-block">
+            En 2012, <strong>32 % de la viande vendue en France</strong> était abattue selon des rituels religieux, alors que la demande halal et casher plafonnait à 7 %. L'écart est massif : une énorme partie finit dans le circuit conventionnel sans aucun marquage.
+            <span class="fact-source">Source · Wikipedia / Direction générale de l'alimentation</span>
+          </div>
+          <div class="fact-block">
+            Selon la revue <em>Sésame</em>, <strong>30 % de la viande issue d'abattages rituels est reversée dans le circuit classique</strong>, sans que le consommateur en soit informé. Cela concerne probablement votre bœuf ou votre agneau du supermarché.
+            <span class="fact-source">Source · Hugo Clément / Revue Sésame</span>
+          </div>
+          <div class="fact-block">
+            Le gouvernement Fillon a fait <strong>expurger du règlement européen d'information des consommateurs</strong> (publié en octobre 2011) toute obligation d'étiquetage des viandes en fonction du mode d'abattage. Le gouvernement français s'oppose fermement à cette mesure depuis des décennies.
+            <span class="fact-source">Source · Wikipedia / L214</span>
+          </div>
+          <p class="card-conclusion">
+            <strong>Le fond du problème :</strong> un consommateur qui veut savoir ce qu'il achète n'a aucun moyen légal de le savoir. L'État protège délibérément l'opacité — officiellement pour éviter la « stigmatisation », officieusement pour ne pas rouvrir un débat politique explosif.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 2 -->
+  <article class="card" id="card-2">
+    <button class="card-trigger" onclick="toggle('card-2')" aria-expanded="false">
+      <div class="card-rank"><span class="card-rank-inner">2</span></div>
+      <div class="card-header-text">
+        <div class="card-category">Financement du terrorisme</div>
+        <div class="card-title">La certification halal a financé du terrorisme — cas avéré, jamais soldé</div>
+      </div>
+      <div class="card-arrow">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-content">
+          <div class="fact-block">
+            L'association <strong>AVS (À Votre Service)</strong>, organisme de certification halal proche des Frères musulmans en France, a utilisé l'argent de la viande halal pour financer des groupes ultra-radicaux : <strong>les terroristes de l'attentat de Marrakech (1994)</strong> et les maquis du <strong>GIA algérien</strong>.
+            <span class="fact-source">Source · Revue Outre-Terre, Cairn.info / enquêtes antiterroristes</span>
+          </div>
+          <div class="fact-block">
+            AVS avait également recours à des <strong>méthodes violentes de recouvrement</strong> de ses taxes de certification, dénoncées par des industriels et confirmées par la Direction Générale de l'Alimentation du Ministère de l'Agriculture.
+            <span class="fact-source">Source · Cairn.info, revue académique</span>
+          </div>
+          <p class="card-conclusion">
+            Ce n'est pas une rumeur : c'est documenté dans des publications académiques sérieuses et des enquêtes antiterroristes. Ce qui est le plus dérangeant n'est pas seulement le fait lui-même — c'est qu'il n'a jamais débouché sur une réforme structurelle. La certification reste aujourd'hui aussi opaque qu'avant.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 3 -->
+  <article class="card" id="card-3">
+    <button class="card-trigger" onclick="toggle('card-3')" aria-expanded="false">
+      <div class="card-rank"><span class="card-rank-inner">3</span></div>
+      <div class="card-header-text">
+        <div class="card-category">Exception légale d'État</div>
+        <div class="card-title">L'abattage sans étourdissement est une dérogation légale accordée à une minorité religieuse</div>
+      </div>
+      <div class="card-arrow">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-content">
+          <div class="fact-block">
+            La loi française impose l'étourdissement préalable des animaux avant abattage. L'abattage halal (et casher) bénéficie d'une <strong>dérogation religieuse explicite</strong>. Selon la Fédération des vétérinaires européens, cet abattage en pleine conscience est <strong>"inacceptable"</strong> car il induit des souffrances supplémentaires — les bovins peuvent souffrir plusieurs minutes, parfois plus de dix, avant de mourir.
+            <span class="fact-source">Source · L214 / Fédération des vétérinaires européens</span>
+          </div>
+          <div class="fact-block">
+            En France, <strong>30 % des animaux abattus le sont selon des rites religieux</strong> (chiffre de la Direction générale de l'alimentation) — soit une dérogation qui affecte des dizaines de millions d'animaux par an, accordée sans consultation démocratique large.
+            <span class="fact-source">Source · Europe 1 / Ministère de l'Agriculture</span>
+          </div>
+          <p class="card-conclusion">
+            <strong>Le paradoxe libéral :</strong> l'État crée une exception à la protection animale au bénéfice de pratiques religieuses spécifiques, et cette exception touche des consommateurs non concernés qui achètent cette viande à leur insu. Ni consentis, ni informés.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 4 -->
+  <article class="card" id="card-4">
+    <button class="card-trigger" onclick="toggle('card-4')" aria-expanded="false">
+      <div class="card-rank"><span class="card-rank-inner">4</span></div>
+      <div class="card-header-text">
+        <div class="card-category">Capture normative</div>
+        <div class="card-title">La certification est captée par les fondamentalistes — au détriment des musulmans modérés</div>
+      </div>
+      <div class="card-arrow">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-content">
+          <div class="fact-block">
+            Des fédérations islamiques proches du fondamentalisme ont réussi à s'imposer comme les <strong>interlocuteurs obligés des abattoirs et des grandes surfaces</strong>, avec pour objectif de faire prévaloir une conception du halal exigeant l'absence totale d'étourdissement — contre l'avis de nombreux musulmans modérés et de vétérinaires.
+            <span class="fact-source">Source · Florence Bergeaud-Blackler, <em>Le Djihad par le marché</em> (2023)</span>
+          </div>
+          <div class="fact-block">
+            Ce phénomène de <strong>"djihad culturel par le marché"</strong> transforme le supermarché en vecteur discret de réislamisation. Le consommateur qui achète un produit halal certifié par ces organismes rigoristes intègre sans le savoir une norme religieuse stricte dans sa vie quotidienne — ce que Bergeaud-Blackler nomme "l'islamisation par les pratiques".
+            <span class="fact-source">Source · Bergeaud-Blackler / Riposte Laïque</span>
+          </div>
+          <p class="card-conclusion">
+            <strong>Ce n'est pas "les musulmans" qui définissent le halal</strong> : ce sont les plus rigoristes d'entre eux qui ont capturé la norme, l'imposant aux autres. Le musulman modéré qui voudrait une viande conforme à une conception plus souple n'a pratiquement pas accès à cette alternative dans le circuit commercial.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- CARD 5 -->
+  <article class="card" id="card-5">
+    <button class="card-trigger" onclick="toggle('card-5')" aria-expanded="false">
+      <div class="card-rank"><span class="card-rank-inner">5</span></div>
+      <div class="card-header-text">
+        <div class="card-category">Ingérence étrangère</div>
+        <div class="card-title">L'argent de la certification halal finance le régime algérien via la Grande Mosquée de Paris</div>
+      </div>
+      <div class="card-arrow">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </button>
+    <div class="card-body">
+      <div class="card-body-inner">
+        <div class="card-content">
+          <div class="fact-block">
+            Depuis décembre 2022, la Grande Mosquée de Paris a été désignée par Alger comme <strong>mandataire exclusif</strong> pour certifier les produits halal exportés de France vers l'Algérie — étendu depuis à toute l'UE. Le recteur et son bras droit, décrit comme proche des services secrets algériens, ont créé une <strong>société privée captant ces revenus</strong>, pouvant atteindre 15 centimes par kilo. En 2024 : 5 millions d'euros pour la seule apposition du logo.
+            <span class="fact-source">Source · Europe 1 / L'Opinion, janvier 2025</span>
+          </div>
+          <div class="fact-block">
+            Selon une enquête de <em>L'Opinion</em>, l'État français aurait <strong>sciemment fermé les yeux</strong> pour préserver ses relations diplomatiques avec Alger — notamment sur la lutte antiterroriste, la libération d'otages et la maîtrise des flux migratoires.
+            <span class="fact-source">Source · L'Opinion, janvier 2025</span>
+          </div>
+          <p class="card-conclusion">
+            <strong>Le schéma est vertigineux :</strong> un État étranger autoritaire capte des flux financiers sur le sol européen via un intermédiaire religieux implanté en France — et l'État français le sait, et ne fait rien. Un monopole privé, créé par décret d'Alger, sur un marché alimentaire européen de plusieurs milliards d'euros.
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<div class="counter" id="counter">0 / 5 révélés</div>
+
+<script>
+  const openCards = new Set();
+
+  function toggle(id) {
+    const card = document.getElementById(id);
+    const trigger = card.querySelector('.card-trigger');
+    if (openCards.has(id)) {
+      openCards.delete(id);
+      card.classList.remove('is-open');
+      trigger.setAttribute('aria-expanded', 'false');
+    } else {
+      openCards.add(id);
+      card.classList.add('is-open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    updateUI();
+  }
+
+  function toggleAll(open) {
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      const trigger = card.querySelector('.card-trigger');
+      if (open) {
+        openCards.add(card.id);
+        card.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      } else {
+        openCards.delete(card.id);
+        card.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    updateUI();
+  }
+
+  function updateUI() {
+    const count = openCards.size;
+    const total = 5;
+    const pct = (count / total) * 100;
+
+    document.getElementById('progressBar').style.width = pct + '%';
+
+    const counter = document.getElementById('counter');
+    counter.textContent = count + ' / ' + total + ' révélé' + (count > 1 ? 's' : '');
+    counter.classList.toggle('visible', count > 0);
+  }
+</script>
+</body>
+</html>
